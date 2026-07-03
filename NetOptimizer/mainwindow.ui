@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="windowTitle">
+   <string>NetOptimizer</string>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1100</width>
+    <height>720</height>
+   </size>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="rootLayout">
+    <property name="spacing">
+     <number>16</number>
+    </property>
+    <property name="leftMargin">
+     <number>16</number>
+    </property>
+    <property name="topMargin">
+     <number>16</number>
+    </property>
+    <property name="rightMargin">
+     <number>16</number>
+    </property>
+    <property name="bottomMargin">
+     <number>16</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumWidth">
+       <number>250</number>
+      </property>
+      <property name="maximumWidth">
+       <number>320</number>
+      </property>
+      <layout class="QVBoxLayout" name="sidebarLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>14</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>14</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="sidebarTitleLabel">
+         <property name="text">
+          <string>NetOptimizer</string>
+         </property>
+         <property name="font">
+          <font>
+           <pointsize>18</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="sidebarSubtitleLabel">
+         <property name="text">
+          <string>Profiles</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QListWidget" name="listProfiles"/>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnAddProfile">
+         <property name="text">
+          <string>Add Profile</string>
+         </property>
+         <property name="minimumHeight">
+          <number>40</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="contentFrame">
+      <layout class="QVBoxLayout" name="contentLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="headerRow">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <layout class="QVBoxLayout" name="profileInfoColumn">
+           <property name="spacing">
+            <number>4</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="selectedProfileLabel">
+             <property name="text">
+              <string>No profile selected</string>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>17</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="selectedSummaryLabel">
+             <property name="text">
+              <string>Profile: (none)   Mode: (none)</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer>
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="modeRow">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="btnModeGaming">
+           <property name="text"><string>Gaming</string></property>
+           <property name="checkable"><bool>true</bool></property>
+           <property name="minimumSize"><size><width>160</width><height>76</height></size></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnModeDownload">
+           <property name="text"><string>Download</string></property>
+           <property name="checkable"><bool>true</bool></property>
+           <property name="minimumSize"><size><width>160</width><height>76</height></size></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnModeHtb">
+           <property name="text"><string>HTB Advanced</string></property>
+           <property name="checkable"><bool>true</bool></property>
+           <property name="minimumSize"><size><width>160</width><height>76</height></size></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupAdvancedActions">
+         <property name="title"><string>Advanced HTB Tools</string></property>
+         <layout class="QVBoxLayout" name="advancedActionsLayout">
+          <property name="spacing"><number>10</number></property>
+          <property name="leftMargin"><number>14</number></property>
+          <property name="topMargin"><number>20</number></property>
+          <property name="rightMargin"><number>14</number></property>
+          <property name="bottomMargin"><number>14</number></property>
+          <item>
+           <widget class="QLabel" name="lblAdvancedHint">
+            <property name="text"><string>Use popups for HTB class rules and app-port import. The main page stays clean.</string></property>
+            <property name="wordWrap"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="advancedButtonsRow">
+            <property name="spacing"><number>10</number></property>
+            <item>
+             <widget class="QPushButton" name="btnOpenHtbRules">
+              <property name="text"><string>HTB Class Rules...</string></property>
+              <property name="minimumHeight"><number>44</number></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnOpenAppImport">
+              <property name="text"><string>Import App Ports...</string></property>
+              <property name="minimumHeight"><number>44</number></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblHtbRulesSummary">
+              <property name="text"><string>No HTB rules saved.</string></property>
+              <property name="wordWrap"><bool>true</bool></property>
+             </widget>
+            </item>
+            <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupAppBlockActions">
+         <property name="title"><string>App Blocking</string></property>
+         <layout class="QVBoxLayout" name="appBlockActionsLayout">
+          <property name="spacing"><number>10</number></property>
+          <property name="leftMargin"><number>14</number></property>
+          <property name="topMargin"><number>20</number></property>
+          <property name="rightMargin"><number>14</number></property>
+          <property name="bottomMargin"><number>14</number></property>
+          <item>
+           <widget class="QLabel" name="lblAppBlockHint">
+            <property name="text"><string>Block or unblock internet access for running apps. This uses probePortService to find apps, then NetOpHelper to apply the block.</string></property>
+            <property name="wordWrap"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="appBlockButtonsRow">
+            <property name="spacing"><number>10</number></property>
+            <item>
+             <widget class="QPushButton" name="btnOpenAppBlocker">
+              <property name="text"><string>App Blocker...</string></property>
+              <property name="minimumHeight"><number>44</number></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblAppBlockSummary">
+              <property name="text"><string>Select a profile to manage app blocks.</string></property>
+              <property name="wordWrap"><bool>true</bool></property>
+             </widget>
+            </item>
+            <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSplitter" name="splitterPanels">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="childrenCollapsible">
+          <bool>false</bool>
+         </property>
+         <widget class="QGroupBox" name="groupDetectedApps">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumHeight">
+           <number>140</number>
+          </property>
+          <property name="title"><string>App Port Import</string></property>
+          <layout class="QVBoxLayout" name="detectedAppsLayout">
+           <property name="spacing"><number>8</number></property>
+           <property name="leftMargin"><number>12</number></property>
+           <property name="topMargin"><number>18</number></property>
+           <property name="rightMargin"><number>12</number></property>
+           <property name="bottomMargin"><number>12</number></property>
+           <item>
+            <layout class="QHBoxLayout" name="probeTopRow">
+             <property name="spacing"><number>8</number></property>
+             <item>
+              <widget class="QLabel" name="lblProbeStatus">
+               <property name="text"><string>No probe data loaded.</string></property>
+              </widget>
+             </item>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             <item>
+              <widget class="QLabel" name="labelProbePriority">
+               <property name="text"><string>Action</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="cmbDetectedPriority">
+               <property name="minimumWidth"><number>96</number></property>
+               <item><property name="text"><string>high</string></property></item>
+               <item><property name="text"><string>normal</string></property></item>
+               <item><property name="text"><string>bulk</string></property></item>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnProbeRefresh">
+               <property name="text"><string>Refresh</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnProbeImportSelected">
+               <property name="text"><string>Apply Selected</string></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QListWidget" name="listDetectedApps">
+             <property name="minimumHeight"><number>86</number></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QGroupBox" name="groupHtbRules">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>1</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumHeight"><number>180</number></property>
+          <property name="title"><string>HTB Rules</string></property>
+          <layout class="QVBoxLayout" name="htbLayout">
+           <property name="spacing"><number>10</number></property>
+           <property name="leftMargin"><number>12</number></property>
+           <property name="topMargin"><number>20</number></property>
+           <property name="rightMargin"><number>12</number></property>
+           <property name="bottomMargin"><number>12</number></property>
+           <item>
+            <widget class="QTableWidget" name="tblHtbRules">
+             <property name="columnCount"><number>3</number></property>
+             <column><property name="text"><string>Proto</string></property></column>
+             <column><property name="text"><string>Port</string></property></column>
+             <column><property name="text"><string>Class</string></property></column>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="htbButtonsRow">
+             <item><widget class="QPushButton" name="btnHtbAddRow"><property name="text"><string>Add Row</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnHtbRemoveRow"><property name="text"><string>Remove Row</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnHtbClearRows"><property name="text"><string>Clear Rows</string></property></widget></item>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QGroupBox" name="groupLog">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>1</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumHeight"><number>140</number></property>
+          <property name="title"><string>Activity Log</string></property>
+          <layout class="QVBoxLayout" name="logLayout">
+           <property name="leftMargin"><number>12</number></property>
+           <property name="topMargin"><number>18</number></property>
+           <property name="rightMargin"><number>12</number></property>
+           <property name="bottomMargin"><number>12</number></property>
+           <item>
+            <widget class="QPlainTextEdit" name="logBox">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+               <horstretch>0</horstretch>
+               <verstretch>1</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="readOnly"><bool>true</bool></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="actionsRow">
+         <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+         <item>
+          <widget class="QPushButton" name="btnApply">
+           <property name="text"><string>Apply</string></property>
+           <property name="minimumSize"><size><width>180</width><height>48</height></size></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnClear">
+           <property name="text"><string>Clear</string></property>
+           <property name="minimumSize"><size><width>180</width><height>48</height></size></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar"/>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

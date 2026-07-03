@@ -1,0 +1,15 @@
+**/build/
+build-*/
+cmake-build-*/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/*.user
+**/*.user.*
+**/*.o
+**/*.a
+**/*.so
+**/*.db
+**/*.sqlite
+**/*.log
+**/.cache/
